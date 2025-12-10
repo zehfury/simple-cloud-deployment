@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My First Cloud Deployment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #0f0f0f;
+            color: #d6d6d6;
+            padding: 48px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            margin-bottom: 50px;
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: #f2f2f2;
+            letter-spacing: -0.03em;
+        }
+
+        .tagline {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #888;
+        }
+
+        /* PROFILE */
+        .profile-section {
+            display: flex;
+            gap: 32px;
+            margin-top: 45px;
+            margin-bottom: 65px;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: #1f1f1f;
+            border: 1px solid #333;
+        }
+
+        .profile-info h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #eaeaea;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            font-size: 0.97rem;
+            color: #b5b5b5;
+            max-width: 95%;
+        }
+
+        .status-badge {
+            margin-top: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #333;
+            padding: 7px 12px;
+            font-size: 0.85rem;
+            background: #181818;
+            border-radius: 5px;
+            color: #7d7d7d;
+        }
+
+        .status-badge::before {
+            content: "●";
+            color: #4caf50;
+            font-size: 0.8rem;
+        }
+
+        /* CONTENT */
+        .content-section {
+            margin-bottom: 50px;
+        }
+
+        .content-section h3 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .content-section p {
+            font-size: 1rem;
+            color: #c3c3c3;
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid #202020;
+            padding-top: 35px;
+            margin-top: 60px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .social-links a {
+            color: #777;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .social-links a:hover {
+            color: #e4e4e4;
+        }
+
+        @media (max-width: 600px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info p {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="title">My First Cloud Deployment</h1>
+            <p class="tagline">Pushing my work to the internet — finally live.</p>
+        </div>
+
+        <div class="profile-section">
+            <img src="me.jpg" alt="Profile picture" class="profile-image" id="profileImage" />
+
+            <div class="profile-info">
+                <h2 id="name">Hey, I’m James Dominic L Pama 👋</h2>
+                <p id="description">
+                    This is my first actual deployed site. It might be simple, but it’s the start of something bigger —
+                    my journey into development, design, and cloud deployment.
+                </p>
+
+                <span class="status-badge">Live Deployment</span>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h3>About</h3>
+            <p>
+                I built this page as a way to get comfortable with deploying projects online. Expect more soon —
+                apps, experiments, passion projects, and whatever I’m learning next.
+            </p>
+        </div>
+
+        <div class="footer">
+            <div class="social-links">
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Portfolio</a>
+                <a href="#">Email</a>
+            </div>
+            <p style="font-size: 0.85rem; color: #555;">© 2025 James. Learning one deployment at a time.</p>
+        </div>
+    </div>
+
+    <script>
+        const profileImage = document.getElementById('profileImage');
+
+        profileImage.addEventListener('error', () => {
+            profileImage.style.background = '#1f1f1f';
+            profileImage.alt = 'Image not found';
+        });
+
+        document.querySelectorAll('.social-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                console.log("[v0] Clicked:", link.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
